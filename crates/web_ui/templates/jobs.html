@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Jobs</h1>
+<p class="note">Durable queue with lease / ack / retry. Challenge jobs wait for a headed browser click — no retry storm.</p>
+<div id="job-table" hx-get="/jobs/frag" hx-trigger="every 2s">
+  {% include "frag_jobs.html" %}
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+[package]
+name = "plugins"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "In-process HoardVault plugins (YouTube, Tiangal). No axum."
+
+[dependencies]
+domain = { workspace = true }
+ports = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true }
+uuid = { workspace = true }

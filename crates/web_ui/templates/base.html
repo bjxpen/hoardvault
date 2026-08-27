@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HoardVault</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/htmx.min.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">HoardVault<small>local catalog</small></a>
+    <nav>
+      <a href="/">Shelf</a>
+      <a href="/ingest">Ingest</a>
+      <a href="/jobs">Jobs{% if job_count > 0 %} ({{ job_count }}){% endif %}</a>
+      <a href="/status">Status</a>
+    </nav>
+    <form class="search" action="/" method="get">
+      <input type="search" name="q" value="{{ query }}" placeholder="Search the vault…">
+    </form>
+  </header>
+  <main class="wrap">
+    {% block body %}{% endblock %}
+  </main>
+  <footer class="site">USER-INITIATED URLS · LOCAL FILES ONLY · NO GENERIC SCRAPE</footer>
+</body>
+</html>

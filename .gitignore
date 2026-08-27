@@ -1,0 +1,19 @@
+/target
+/vendor
+/.cargo/config.toml
+/data
+/data *
+**/*.pdb
+.cargo-home
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+.idea
+.vscode
+*.swp
+*~
+__pycache__/
+.DS_Store
+config.toml
+/tmp
