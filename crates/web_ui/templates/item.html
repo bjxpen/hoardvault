@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block body %}
+<p class="meta mono">{{ canonical }} · plugin {{ plugin_label }}</p>
+<h1>{{ title }}</h1>
+{% if challenge_needed %}
+<div class="flash warn">This item needs a challenge. <form action="/items/{{ id }}/challenge" method="post" style="display:inline"><button>Open browser to complete check</button></form></div>
+{% endif %}
+{% for w in warnings %}
+<div class="flash warn">{{ w }}</div>
+{% endfor %}
+
+<h2>Character strip</h2>
+<div class="strip">
+  {% for c in characters %}
+  <div class="ch">
+    {% if c.portrait_url != "" %}
+      <img src="{{ c.portrait_url }}" alt="{{ c.name }}">
+    {% else %}
+      <div class="cover" style="height:96px;width:96px;margin:0 auto"></div>
+    {% endif %}
+    <div class="nm">{{ c.name }}</div>
+    <div class="note">{{ c.role }}</div>
+  </div>
+  {% endfor %}
+  {% if characters.is_empty() %}<p class="note">No characters yet.</p>{% endif %}
+</div>
+
+<div class="layout">
+  <form class="panel" action="/items/{{ id }}" method="post">
+    <label>Title</label><input type="text" name="title" value="{{ title }}">
+    <label>Work title</label><input type="text" name="work_title" value="{{ work_title }}">
+    <label>Type</label>
+    <select name="item_type">
+      {% for t in types %}
+      <option value="{{ t }}" {% if type_str == t %}selected{% endif %}>{{ t }}</option>
+      {% endfor %}
+    </select>
+    <label>Status</label>
+    <select name="status">
+      {% for s in statuses %}
+      <option value="{{ s }}" {% if status_str == s %}selected{% endif %}>{{ s }}</option>
+      {% endfor %}
+    </select>
+    <label>Description</label><textarea name="description">{{ description }}</textarea>
+    <label>Art style</label><input type="text" name="art_style" value="{{ art_style }}">
+    <label>Tags (comma)</label><input type="text" name="tags" value="{{ tags_csv }}">
+    <label>Notes</label><textarea name="notes">{{ notes }}</textarea>
+    <label>Transcript</label><textarea name="transcript">{{ transcript }}</textarea>
+    <label>VLM notes</label><textarea name="vlm_notes">{{ vlm_notes }}</textarea>
+    <p><label><input type="checkbox" name="verified" value="1" {% if verified %}checked{% endif %}> Verified</label></p>
+    <button type="submit">Save edits</button>
+  </form>
+  <div>
+    <div class="panel">
+      <h2>Images</h2>
+      <p class="note">Scrape stored {{ scrape_count }}/{{ cap }}. User uploads: {{ user_image_count }} (may exceed scrape cap).</p>
+      <div class="gallery">
+        {% for im in images %}
+        <div>
+          <img src="{{ im.url }}" class="{% if im.is_cover %}cover{% endif %}" alt="{{ im.role }}">
+          <form action="/items/{{ id }}/images/{{ im.id }}" method="post">
+            <input type="hidden" name="action" value="cover">
+            <button class="ghost" type="submit">Cover</button>
+          </form>
+          <form action="/items/{{ id }}/images/{{ im.id }}" method="post">
+            <input type="hidden" name="action" value="delete">
+            <button class="danger" type="submit">Delete</button>
+          </form>
+        </div>
+        {% endfor %}
+      </div>
+      <form action="/items/{{ id }}/images" method="post" enctype="multipart/form-data">
+        <label>Upload (does not count against scrape cap)</label>
+        <input type="file" name="file" accept="image/*">
+        <button type="submit">Upload</button>
+      </form>
+      <form action="/items/{{ id }}/images" method="post" enctype="multipart/form-data">
+        <label>Download from URL</label>
+        <input type="url" name="url" placeholder="https://…">
+        <button type="submit">Fetch</button>
+      </form>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <h2>Links</h2>
+      {% for l in links %}
+      <p><span class="badge">{{ l.kind }}</span> <a href="{{ l.url }}">{{ l.label }}</a></p>
+      {% endfor %}
+      <form action="/items/{{ id }}/links" method="post">
+        <label>Add URL</label>
+        <input type="url" name="url" required>
+        <button type="submit">Add</button>
+      </form>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <h2>Characters</h2>
+      {% for c in characters %}
+      <form action="/items/{{ id }}/characters/{{ c.id }}" method="post">
+        <input type="text" name="name" value="{{ c.name }}">
+        <input type="text" name="role" value="{{ c.role }}">
+        <button type="submit">Save</button>
+        <button class="danger" name="action" value="delete" type="submit">Delete</button>
+      </form>
+      {% endfor %}
+      <form action="/items/{{ id }}/characters" method="post">
+        <label>Add character</label>
+        <input type="text" name="name" placeholder="name" required>
+        <input type="text" name="role" placeholder="role">
+        <button type="submit">Add</button>
+      </form>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <h2>Re-scrape</h2>
+      <form action="/items/{{ id }}/rescrape" method="post">
+        <button type="submit">Fill empties (keep my edits)</button>
+      </form>
+      <form action="/items/{{ id }}/rescrape" method="post" onsubmit="return confirm('Overwrite unlocked scrape fields from source? Notes, user images, and user cover stay.');">
+        <input type="hidden" name="overwrite" value="1">
+        <button class="ghost" type="submit">Overwrite from scrape…</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "HoardVault",
+  "version": "0.1.0",
+  "description": "Send the current page, a link, or all tabs to your local HoardVault. No scraping in the extension.",
+  "permissions": ["tabs", "storage", "activeTab", "contextMenus"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "HoardVault",
+    "default_popup": "popup.html"
+  },
+  "options_ui": { "page": "options.html", "open_in_tab": true }
+}

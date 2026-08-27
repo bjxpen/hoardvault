@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Status</h1>
+<p class="lede">Core runs with every optional tool missing. Inference adapters default to <code>none</code>.</p>
+<div class="kv panel">
+  <div>Bind</div><div class="mono">{{ bind }}</div>
+  <div>Data dir</div><div class="mono">{{ data_dir }}</div>
+  <div>Scrape cap</div><div>{{ cap }}</div>
+  <div>LLM</div><div>{{ llm }}</div>
+  <div>VLM</div><div>{{ vlm }}</div>
+  <div>ASR</div><div>{{ asr }}</div>
+  <div>yt-dlp</div><div>{{ yt_dlp }}</div>
+  <div>ffmpeg</div><div>{{ ffmpeg }}</div>
+  <div>Playwright</div><div>{{ playwright }}</div>
+  <div>curl fetcher</div><div>{{ curl }}</div>
+</div>
+<p class="note">Use <code>http://127.0.0.1</code> (not <code>localhost</code>) from the extension — some Windows stacks resolve localhost to IPv6 <code>::1</code>, which this process does not bind.</p>
+{% endblock %}

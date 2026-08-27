@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block body %}
+<p class="lede">A single-user catalog for the tabs you meant to keep. After ingest, close the tab. Everything here is local. Scrapes are drafts — you can always edit.</p>
+<p class="note">Scrape image cap is <strong>{{ cap }}</strong> (config, not a lifetime cap). Bind: {{ bind_note }}</p>
+{% if items.is_empty() %}
+  <div class="flash">The shelf is empty. <a href="/ingest">Paste URLs</a>, import a list, or create an item by hand.</div>
+{% endif %}
+<div class="grid">
+  {% for it in items %}
+  <a class="card" href="/items/{{ it.id }}">
+    <div class="cover"{% if it.cover_url != "" %} style="background-image:url('{{ it.cover_url }}')"{% endif %}></div>
+    <div class="body">
+      <p class="meta">{{ it.item_type }} · {{ it.status }}{% if it.warning %} · review{% endif %}</p>
+      <h3 class="title">{{ it.title }}</h3>
+      {% if it.work_title != "" %}<div class="note">{{ it.work_title }}</div>{% endif %}
+    </div>
+  </a>
+  {% endfor %}
+</div>
+<p class="note">{{ total }} item(s) in the vault.</p>
+{% endblock %}

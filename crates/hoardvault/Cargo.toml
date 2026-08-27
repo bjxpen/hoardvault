@@ -1,0 +1,18 @@
+[package]
+name = "hoardvault"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "HoardVault composition root (Windows-first local catalog)"
+
+[dependencies]
+domain = { workspace = true }
+ports = { workspace = true }
+application = { workspace = true }
+adapters = { workspace = true }
+plugins = { workspace = true }
+http_api = { workspace = true }
+web_ui = { workspace = true }
+tokio = { workspace = true }
+axum = { workspace = true }
+serde_json = { workspace = true }

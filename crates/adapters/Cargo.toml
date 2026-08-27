@@ -1,0 +1,18 @@
+[package]
+name = "adapters"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "HoardVault adapters (sqlite, curl, openai-http, cli, sidecars)"
+
+[dependencies]
+domain = { workspace = true }
+ports = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+uuid = { workspace = true }
+rusqlite = { workspace = true }
+tokio = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true }

@@ -1,0 +1,42 @@
+# HoardVault configuration. Copy to config.toml next to the working directory.
+# All inference adapters default to none — the core starts with no ML and no extra tools.
+
+bind = "127.0.0.1"
+port = 8765
+data_dir = "data"
+max_scrape_images = 5
+shared_secret = ""
+
+[inference]
+llm = "none"          # none | openai_http | cli
+vlm = "none"
+asr = "none"
+
+[inference.openai_http]
+base_url = "http://127.0.0.1:11434/v1"
+api_key = ""
+llm_model = "llama3.2"
+vlm_model = "llava"
+asr_model = "whisper"
+
+[inference.cli]
+llm_cmd = ""
+vlm_cmd = ""
+asr_cmd = ""
+
+[tools]
+yt_dlp = ""
+ffmpeg = ""
+playwright_sidecar = ""   # e.g. sidecars/playwright_challenge.js
+enable_enrichment = true
+
+[fetch]
+max_bytes = 5000000
+timeout_secs = 30
+delay_ms = 200
+max_redirects = 5
+
+[job]
+max_pages = 8
+max_lookups = 5
+timeout_secs = 120

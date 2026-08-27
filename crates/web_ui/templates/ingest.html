@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Ingest</h1>
+{% if flash != "" %}<div class="flash">{{ flash }}</div>{% endif %}
+<div class="layout">
+  <div class="panel">
+    <h2>Paste URLs</h2>
+    <form action="/ingest" method="post" enctype="multipart/form-data">
+      <input type="hidden" name="mode" value="urls">
+      <label>One URL per line</label>
+      <textarea name="text" required placeholder="https://…"></textarea>
+      <label>Scrape image cap override (optional)</label>
+      <input type="text" name="cap" placeholder="default {{ cap }}">
+      <p class="note">Scrape cap is not a lifetime cap — user uploads may exceed it.</p>
+      <p><label><input type="checkbox" name="force" value="1"> Force re-scrape duplicates</label></p>
+      <button type="submit">Send to vault</button>
+    </form>
+  </div>
+  <div>
+    <div class="panel">
+      <h2>Import .txt</h2>
+      <form action="/ingest" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="mode" value="txt">
+        <label>File (one URL per line; blanks and # comments ignored)</label>
+        <input type="file" name="file" accept=".txt,text/plain">
+        <p><button type="submit">Import</button></p>
+      </form>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <h2>Manual create</h2>
+      <form action="/ingest" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="mode" value="manual">
+        <label>Title</label><input type="text" name="title" required>
+        <label>Work title</label><input type="text" name="work_title">
+        <label>Type</label>
+        <select name="item_type">
+          <option value="unknown">unknown</option>
+          <option value="visual_novel">visual novel</option>
+          <option value="manga">manga</option>
+          <option value="game">game</option>
+          <option value="short_video">short video</option>
+          <option value="discovery_post">discovery post</option>
+        </select>
+        <label>Description</label><textarea name="description"></textarea>
+        <label>Notes (never overwritten by scrape)</label><textarea name="notes"></textarea>
+        <label>Product URLs (optional, one per line)</label><textarea name="product_urls"></textarea>
+        <p><button type="submit">Create</button></p>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

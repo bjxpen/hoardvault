@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>HoardVault extension</title>
+  <style>
+    body { font: 16px/1.45 Segoe UI, sans-serif; max-width: 40rem; margin: 2rem auto; background: #efe4cc; color: #1c140c; }
+    input { width: 100%; padding: 6px; }
+    code { background: #e2d2ae; padding: 0 4px; }
+  </style>
+</head>
+<body>
+  <h1>HoardVault</h1>
+  <p>Talks to the local app at <code>http://127.0.0.1:PORT</code>. Do <strong>not</strong> use <code>localhost</code> — on Windows it may resolve to IPv6 <code>::1</code>, and HoardVault binds IPv4 loopback only.</p>
+  <label>Base URL</label>
+  <input id="base" placeholder="http://127.0.0.1:8765">
+  <label>Shared secret (optional)</label>
+  <input id="secret" placeholder="">
+  <p><button id="save">Save</button> <span id="msg"></span></p>
+  <script src="options.js"></script>
+</body>
+</html>

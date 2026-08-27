@@ -1,0 +1,22 @@
+<table class="jobs">
+  <thead><tr><th>State</th><th>Kind</th><th>URL</th><th></th></tr></thead>
+  <tbody>
+  {% for j in jobs %}
+    <tr>
+      <td class="state-{{ j.state }}">{{ j.state }}</td>
+      <td>{{ j.kind }}</td>
+      <td class="mono">{{ j.url }}</td>
+      <td>
+        {% if j.item_id != "" %}<a href="/items/{{ j.item_id }}">item</a>{% endif %}
+        {% if j.challenge %}
+          <form action="/jobs/{{ j.id }}/challenge" method="post" style="display:inline">
+            <button>Open browser to complete check</button>
+          </form>
+        {% endif %}
+        {% if j.error != "" %}<div class="note">{{ j.error }}</div>{% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% if jobs.is_empty() %}<p class="note">No jobs yet.</p>{% endif %}

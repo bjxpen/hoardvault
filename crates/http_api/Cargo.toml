@@ -1,0 +1,22 @@
+[package]
+name = "http_api"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Axum routes. Depends on application interfaces, not adapters."
+
+[dependencies]
+domain = { workspace = true }
+ports = { workspace = true }
+application = { workspace = true }
+web_ui = { workspace = true }
+axum = { workspace = true }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+uuid = { workspace = true }
+http = { workspace = true }
+bytes = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true }

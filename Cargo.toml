@@ -1,0 +1,41 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/domain",
+    "crates/ports",
+    "crates/application",
+    "crates/adapters",
+    "crates/plugins",
+    "crates/http_api",
+    "crates/web_ui",
+    "crates/hoardvault",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+rust-version = "1.80"
+authors = ["HoardVault"]
+
+[workspace.dependencies]
+domain = { path = "crates/domain" }
+ports = { path = "crates/ports" }
+application = { path = "crates/application" }
+adapters = { path = "crates/adapters" }
+plugins = { path = "crates/plugins" }
+http_api = { path = "crates/http_api" }
+web_ui = { path = "crates/web_ui" }
+
+tokio = { version = "1.47.1", features = ["rt-multi-thread", "macros", "net", "fs", "time", "sync", "io-util", "process", "signal"] }
+axum = { version = "0.8.4", default-features = false, features = ["form", "json", "query", "tokio", "http1", "original-uri", "matched-path", "multipart"] }
+rusqlite = { version = "0.32.1", features = ["bundled"] }
+serde = { version = "1.0.219", features = ["derive"] }
+serde_json = "1.0.140"
+uuid = { version = "1.16.0", features = ["v4", "serde"] }
+http = "1.3.1"
+bytes = "1.10.1"
+
+[profile.release]
+lto = false
+codegen-units = 16
